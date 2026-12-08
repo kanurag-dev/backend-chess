@@ -1,23 +1,25 @@
 const express = require('express');
+const cors = require('cors');
+const pool = require('./src/db/db');
+
 const app = express();
-const cors=require("cors")
-const pool=require("./src/db/db")
-const bcrypt=require("bcrypt");
+
 app.use(cors());
-
-app.get('/test-db',async (req,res)=>{
-  try{
-    const result=await pool.query('SELECT * FROM users');
-    res.json(result.rows)
-  }catch(err){
-    console.log(err)
-    res.status(500).json({message:'Database error'})
-  }
-})
-
+app.use(express.json());
 
 app.get('/', (req, res) => {
   res.send('Server is running');
+});
+
+// Check whether the backend can talk to PostgreSQL.
+app.get('/health/db', async (req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ status: 'ok', database: 'ok' });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: 'Database error' });
+  }
 });
 
 app.listen(5000, () => {
