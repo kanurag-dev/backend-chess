@@ -1,0 +1,2 @@
+ALTER TABLE games ADD COLUMN owner_id INTEGER REFERENCES users(id);
+ALTER TABLE games ALTER COLUMN status SET DEFAULT 'imported';
