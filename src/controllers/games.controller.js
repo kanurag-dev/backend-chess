@@ -5,27 +5,43 @@ async function createGame(req, res) {
         if (!pgn || typeof pgn !== 'string' || pgn.trim() === '') {
             return res.status(400).json({ message: 'pgn is required' });
         }
-        const queryResult=await pool.query(`INSERT INTO games (owner_id,pgn,fen,result) VALUES ($1 ,$2,$3,$4) RETURNING *`,[req.userId,pgn.trim(),fen||null,result||null])
+        const queryResult = await pool.query(`INSERT INTO games (owner_id,pgn,fen,result) VALUES ($1 ,$2,$3,$4) RETURNING *`, [req.userId, pgn.trim(), fen || null, result || null])
         return res.status(201).json(queryResult.rows[0]);
     }
     catch (err) {
-    console.log(err);
-    return res.status(500).json({ message: 'server error' });
-  }
-    
+        console.log(err);
+        return res.status(500).json({ message: 'server error' });
+    }
+
 }
 
-async function listGames(req,res) {
-    try{
-        
-        const queryResult=await pool.query(`SELECT * FROM games WHERE owner_id=$1 ORDER BY created_at DESC`,[req.userId]);
+async function listGames(req, res) {
+    try {
+
+        const queryResult = await pool.query(`SELECT * FROM games WHERE owner_id=$1 ORDER BY created_at DESC`, [req.userId]);
         return res.status(200).json(queryResult.rows);
     }
-    catch(err){
+    catch (err) {
         console.log(err)
-        return res.status(500).json({message:"Server error"})
+        return res.status(500).json({ message: "Server error" })
     }
-    
+
 }
 
-module.exports={createGame,listGames};
+async function getGameById(req, res) {
+    try {
+        const result = await pool.query(`SELECT * FROM games WHERE owner_id=$1 AND id =$2`, [req.userId, req.params.id,]);
+        if (result.rows.length === 0) {
+            return res.status(404).json({ message: 'game not found' });
+        }
+        return res.status(200).json(result.rows[0]);
+    }
+    catch (err) {
+        console.log(err)
+        return res.status(500).json({ message: "Server error" })
+    }
+
+}
+
+
+module.exports = { createGame, listGames, getGameById };
