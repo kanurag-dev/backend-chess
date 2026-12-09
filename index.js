@@ -5,6 +5,8 @@ const { requireAuth } = require('./src/auth/requireAuth');
 const {register}=require('./src/controllers/auth.controller');
 const {login}=require('./src/controllers/auth.controller')
 const {getMe}=require('./src/controllers/auth.controller')
+const {createGame}=require('./src/controllers/games.controller');
+const {listGames}=require('./src/controllers/games.controller');
 
 const app = express();
 
@@ -29,6 +31,8 @@ app.get('/health/db', async (req, res) => {
 app.get('/auth/me',requireAuth,getMe);
 app.post('/auth/register',register);
 app.post('/auth/login',login);
+app.post('/games',requireAuth,createGame);
+app.get('/games',requireAuth,listGames);
 
 
 app.listen(5000, () => {
