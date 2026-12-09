@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const pool = require('./src/db/db');
+const { requireAuth } = require('./src/auth/requireAuth');
 
 const app = express();
 
@@ -20,6 +21,10 @@ app.get('/health/db', async (req, res) => {
     console.log(err);
     res.status(500).json({ message: 'Database error' });
   }
+});
+
+app.get('/test-auth',requireAuth,(req,res)=>{
+  res.status(200).json({message:'passed the guard by require auht'});
 });
 
 app.listen(5000, () => {
