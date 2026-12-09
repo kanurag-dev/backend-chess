@@ -4,6 +4,7 @@ const pool = require('./src/db/db');
 const { requireAuth } = require('./src/auth/requireAuth');
 const {register}=require('./src/controllers/auth.controller');
 const {login}=require('./src/controllers/auth.controller')
+const {getMe}=require('./src/controllers/auth.controller')
 
 const app = express();
 
@@ -25,9 +26,7 @@ app.get('/health/db', async (req, res) => {
   }
 });
 
-app.get('/test-auth',requireAuth,(req,res)=>{
-  res.status(200).json({message:'passed the guard by require auht'});
-});
+app.get('/auth/me',requireAuth,getMe);
 app.post('/auth/register',register);
 app.post('/auth/login',login);
 
