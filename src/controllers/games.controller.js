@@ -42,6 +42,20 @@ async function getGameById(req, res) {
     }
 
 }
+async function deleteGame(req, res) {
+    try {
+        const result = await pool.query(`DELETE FROM games WHERE id =$1 AND owner_id=$2`, [req.params.id, req.userId]);
+        if (result.rowCount === 0) {
+            return res.status(404).json({ message: 'game not found' });
+        }
+        return res.status(200).json({ message: 'game deleted' });
+    }
+    catch (err) {
+        console.log(err)
+        return res.status(500).json({ message: "Server error" })
+    }
+    
+}
 
 
-module.exports = { createGame, listGames, getGameById };
+module.exports = { createGame, listGames, getGameById,deleteGame };

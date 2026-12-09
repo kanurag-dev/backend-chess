@@ -5,7 +5,7 @@ const { requireAuth } = require('./src/auth/requireAuth');
 const {register}=require('./src/controllers/auth.controller');
 const {login}=require('./src/controllers/auth.controller')
 const {getMe}=require('./src/controllers/auth.controller')
-const {createGame,listGames,getGameById}=require('./src/controllers/games.controller');
+const {createGame,listGames,getGameById,deleteGame}=require('./src/controllers/games.controller');
 
 
 const app = express();
@@ -34,7 +34,7 @@ app.post('/auth/login',login);
 app.post('/games',requireAuth,createGame);
 app.get('/games',requireAuth,listGames);
 app.get('/games/:id', requireAuth, getGameById);
-
+app.delete('/games/:id',requireAuth,deleteGame);
 
 app.listen(5000, () => {
   console.log('Server listening on port 5000');
