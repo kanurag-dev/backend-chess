@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const pool = require('./src/db/db');
 const { requireAuth } = require('./src/auth/requireAuth');
+const {register}=require('./src/controllers/auth.controller')
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.get('/health/db', async (req, res) => {
 app.get('/test-auth',requireAuth,(req,res)=>{
   res.status(200).json({message:'passed the guard by require auht'});
 });
+app.post('/auth/register',register);
 
 app.listen(5000, () => {
   console.log('Server listening on port 5000');
