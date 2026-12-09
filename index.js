@@ -1,8 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const pool = require('./src/db/db');
-const { requireAuth } = require('./src/auth/requireAuth');
-const { signToken } = require('./src/auth/token');
 
 const app = express();
 
@@ -22,12 +20,6 @@ app.get('/health/db', async (req, res) => {
     console.log(err);
     res.status(500).json({ message: 'Database error' });
   }
-});
-
-// TEMPORARY Step 5 test route — proves the JWT guard works.
-// Deleted when the real GET /auth/me arrives in Step 8.
-app.get('/test-auth', requireAuth, (req, res) => {
-  res.json({ message: 'You passed the guard', userId: req.userId });
 });
 
 app.listen(5000, () => {
